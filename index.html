@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Puteri Alya | OBX Vector Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400;1,700&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --pink:      #ff2d78;
+      --pink-soft: #ff6fa8;
+      --pink-glow: rgba(255,45,120,0.45);
+      --gold:      #d4a843;
+      --gold-soft: #f0c96a;
+      --dark:      #0a0508;
+      --dark2:     #110b0e;
+      --dark3:     #1a1018;
+    }
+    body {
+      min-height: 100vh; background: var(--dark);
+      font-family: 'Montserrat', sans-serif;
+      display: flex; align-items: center; justify-content: center;
+      overflow-x: hidden; position: relative;
+    }
+
+    /* BG blobs */
+    .bg-blobs { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(90px); }
+    .blob-1 { width: 500px; height: 500px; background: var(--pink); top: -150px; left: -100px; opacity: 0.2; animation: blobFloat 10s ease-in-out infinite alternate; }
+    .blob-2 { width: 400px; height: 400px; background: #6a0030; bottom: -100px; right: -100px; opacity: 0.2; animation: blobFloat 13s ease-in-out infinite alternate-reverse; }
+    .blob-3 { width: 300px; height: 300px; background: var(--gold); top: 40%; left: 50%; opacity: 0.07; animation: blobFloat 8s ease-in-out infinite alternate; }
+    @keyframes blobFloat { from { transform: translate(0,0) scale(1); } to { transform: translate(40px,30px) scale(1.1); } }
+
+    /* Soft neon glow particles — CSS only, no emoji */
+    .particle {
+      position: fixed; pointer-events: none; z-index: 1;
+      border-radius: 50%; width: 4px; height: 4px;
+      animation: pdrift linear infinite, pblink ease-in-out infinite alternate;
+    }
+    @keyframes pdrift {
+      0%   { transform: translateY(105vh) translateX(0px); opacity: 0; }
+      8%   { opacity: 1; }
+      92%  { opacity: 0.6; }
+      100% { transform: translateY(-5vh)  translateX(var(--drift)); opacity: 0; }
+    }
+    @keyframes pblink {
+      from { box-shadow: 0 0 3px 1px var(--pc); opacity: 0.3; }
+      to   { box-shadow: 0 0 10px 3px var(--pc), 0 0 22px 7px var(--pc); opacity: 1; }
+    }
+
+    /* CARD */
+    .card {
+      position: relative; z-index: 10; width: 100%; max-width: 400px; margin: 32px 16px;
+      border-radius: 28px; overflow: hidden;
+      border: 1px solid rgba(255,45,120,0.2);
+      box-shadow: 0 0 60px rgba(255,45,120,0.15), 0 0 120px rgba(255,45,120,0.07), inset 0 1px 0 rgba(255,255,255,0.05);
+      animation: cardIn 0.9s cubic-bezier(0.16,1,0.3,1) both;
+    }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(50px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    /* TOP BAR */
+    .obx-bar {
+      background: rgba(255,45,120,0.08); border-bottom: 1px solid rgba(255,45,120,0.15);
+      padding: 13px 20px; display: flex; align-items: center; justify-content: center;
+    }
+    .obx-logo { font-weight: 800; font-size: 1rem; letter-spacing: 4px; color: white; }
+    .obx-logo .x { color: var(--pink); }
+    .obx-logo .pro { font-size: 0.6rem; color: var(--gold-soft); letter-spacing: 2px; margin-left: 4px; vertical-align: super; }
+
+    /* HERO */
+    .hero {
+      position: relative; background: linear-gradient(180deg, #1a0810 0%, var(--dark2) 100%);
+      padding: 30px 20px 26px; display: flex; flex-direction: column; align-items: center;
+    }
+
+    /* AVATAR */
+    .avatar-wrap { position: relative; display: inline-block; margin-bottom: 18px; }
+    .avatar-wrap::before {
+      content: ''; position: absolute; inset: -4px; border-radius: 50%;
+      background: conic-gradient(#ff2d78, #ff9fc8, #d4a843, #ff2d78);
+      z-index: 0; animation: rotateBorder 4s linear infinite;
+    }
+    .avatar-wrap::after {
+      content: ''; position: absolute; inset: -1px; border-radius: 50%;
+      background: #1a0810; z-index: 1;
+    }
+    @keyframes rotateBorder { to { transform: rotate(360deg); } }
+    .hero-img {
+      position: relative; z-index: 2; width: 115px; height: 115px;
+      border-radius: 50%; object-fit: cover; object-position: top center; display: block;
+    }
+
+    /* NAME — sama font, sama warna (pink-soft), italic Playfair, no uppercase */
+    .hero-text { text-align: center; margin-bottom: 16px; }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 2.6rem;
+      color: var(--pink-soft);
+      text-shadow: 0 0 25px var(--pink-glow), 0 0 50px rgba(255,45,120,0.3);
+      line-height: 1.1;
+      display: block;
+    }
+    .hero-name .alya { font-weight: 400; }
+    .heart-icon { font-size: 1rem; animation: heartbeat 1.8s ease-in-out infinite; }
+    @keyframes heartbeat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+
+    /* CLAIM SCRIPT */
+    .claim-script {
+      font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.1rem;
+      color: rgba(255,255,255,0.55); text-align: center; margin-bottom: 12px; margin-top: 14px;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    /* neon line decorators instead of emoji */
+    .claim-script::before,
+    .claim-script::after {
+      content: '';
+      display: inline-block; width: 28px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--pink-soft));
+      opacity: 0.6;
+    }
+    .claim-script::after { background: linear-gradient(270deg, transparent, var(--pink-soft)); }
+
+    /* CTA BUTTON */
+    .btn-cta {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; padding: 17px 24px; border-radius: 50px;
+      background: linear-gradient(135deg, #ff2d78, #ff6fa8, #ff2d78);
+      background-size: 200% 200%;
+      color: white; font-family: 'Montserrat', sans-serif; font-size: 0.87rem; font-weight: 800;
+      letter-spacing: 2px; text-transform: uppercase; text-decoration: none;
+      box-shadow: 0 0 28px var(--pink-glow), 0 0 55px rgba(255,45,120,0.22), 0 8px 30px rgba(0,0,0,0.4);
+      animation: btnPulse 2.5s ease-in-out infinite, btnGrad 3s ease infinite;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative; overflow: hidden; align-self: stretch;
+    }
+    .btn-cta::before {
+      content: ''; position: absolute; top: -50%; left: -60%; width: 50%; height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+      animation: shimmer 3s linear infinite; transform: skewX(-20deg);
+    }
+    @keyframes shimmer { from { left: -60%; } to { left: 120%; } }
+    @keyframes btnPulse {
+      0%,100% { box-shadow: 0 0 28px var(--pink-glow), 0 0 55px rgba(255,45,120,0.22), 0 8px 30px rgba(0,0,0,0.4); }
+      50%      { box-shadow: 0 0 45px var(--pink-glow), 0 0 85px rgba(255,45,120,0.38), 0 8px 30px rgba(0,0,0,0.4); }
+    }
+    @keyframes btnGrad { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    .btn-cta:hover { transform: translateY(-3px) scale(1.02); }
+    .btn-cta:active { transform: scale(0.98); }
+
+    /* SUBTITLE STRIP */
+    .subtitle-strip {
+      background: linear-gradient(90deg, rgba(255,45,120,0.1), rgba(255,45,120,0.04));
+      border-top: 1px solid rgba(255,45,120,0.18); border-bottom: 1px solid rgba(255,45,120,0.18);
+      padding: 10px 22px; display: flex; flex-direction: column; gap: 5px;
+    }
+    .subtitle-crown { font-size: 0.68rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold-soft); display: flex; align-items: center; gap: 6px; }
+    .subtitle-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--pink); color: white; font-size: 0.63rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 12px; border-radius: 4px;
+      width: fit-content; box-shadow: 0 0 12px var(--pink-glow);
+    }
+
+    /* BODY */
+    .body { background: linear-gradient(180deg, var(--dark2) 0%, var(--dark3) 100%); padding: 22px 20px 26px; }
+
+    /* FEATURE BOX */
+    .feature-box {
+      background: rgba(255,255,255,0.025); border: 1px solid rgba(255,45,120,0.22);
+      border-radius: 16px; padding: 18px; margin-bottom: 20px;
+      box-shadow: 0 0 20px rgba(255,45,120,0.07), inset 0 1px 0 rgba(255,255,255,0.03);
+      position: relative; overflow: hidden;
+    }
+    .feature-box::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--pink), transparent); opacity: 0.5;
+    }
+    .feature-title-free { font-size: 0.67rem; font-weight: 600; letter-spacing: 2px; color: var(--pink-soft); text-transform: uppercase; margin-bottom: 3px; }
+    .feature-title-main {
+      font-size: 1.1rem; font-weight: 800; color: var(--gold-soft); letter-spacing: 1px;
+      text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: baseline; gap: 4px;
+    }
+    .feature-title-main sup { font-size: 0.5rem; color: var(--gold); }
+    .feature-list { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+    .feature-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 0.77rem; color: rgba(255,255,255,0.7); font-weight: 400; line-height: 1.45; }
+    .feat-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+    .feat-label strong { display: block; color: white; font-weight: 700; font-size: 0.8rem; }
+
+    /* TRUST BAR — SVG heart icon, no emoji */
+    .trust-bar { display: flex; align-items: center; border-top: 1px solid rgba(255,45,120,0.1); padding-top: 16px; }
+    .trust-item { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.58rem; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: rgba(255,255,255,0.35); text-align: center; }
+    .trust-divider { width: 1px; height: 22px; background: rgba(255,45,120,0.18); flex-shrink: 0; }
+    .trust-svg { width: 13px; height: 13px; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+<!-- BG -->
+<div class="bg-blobs">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+<!-- Soft neon glow particles — CSS divs, no emoji -->
+<script>
+  const colors = [
+    'rgba(255,45,120,VAL)',
+    'rgba(255,111,168,VAL)',
+    'rgba(212,168,67,VAL)',
+    'rgba(255,180,200,VAL)',
+    'rgba(200,140,220,VAL)'
+  ];
+  for (let i = 0; i < 22; i++) {
+    const el = document.createElement('div');
+    el.className = 'particle';
+    const c = colors[Math.floor(Math.random() * colors.length)];
+    const size = 3 + Math.random() * 4;
+    el.style.cssText = `
+      left: ${Math.random()*100}%;
+      width: ${size}px;
+      height: ${size}px;
+      background: ${c.replace('VAL','0.9')};
+      --pc: ${c.replace('VAL','0.7')};
+      --drift: ${(Math.random()-0.5)*60}px;
+      animation-duration: ${9+Math.random()*12}s, ${1.5+Math.random()*2}s;
+      animation-delay: ${Math.random()*12}s, ${Math.random()*2}s;
+    `;
+    document.body.appendChild(el);
+  }
+</script>
+
+<div class="card">
+
+  <!-- Top bar -->
+  <div class="obx-bar">
+    <div class="obx-logo">OB<span class="x">X</span> VECTOR PRO<span class="pro">™</span></div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+
+    <!-- Avatar -->
+    <div class="avatar-wrap">
+      <img class="hero-img"
+        src="https://i.ibb.co/HfH7cnmv/copy-DAD1-CA1-D-E408-4-C59-BCC3-D07-ABD8-C1-A46.jpg"
+        alt="Puteri Alya"/>
+    </div>
+
+    <!-- Name — sama font, sama warna, no uppercase -->
+    <div class="hero-text">
+      <span class="hero-name">Puteri <span class="alya">Alya</span> <span class="heart-icon">🤍</span></span>
+    </div>
+
+    <!-- CTA bawah nama -->
+    <div class="claim-script">Claim Your Access Now!</div>
+
+    <a class="btn-cta" href="https://t.me/PuteriAlyaaJourney" target="_blank">
+      Puteri Alya Channel
+    </a>
+  </div>
+
+  <!-- Subtitle strip -->
+  <div class="subtitle-strip">
+    <div class="subtitle-crown">👑 &nbsp;ZEROFLOAT Setups</div>
+    <div class="subtitle-tag">🎀 &nbsp;Claim Free Access Now</div>
+  </div>
+
+  <!-- Body -->
+  <div class="body">
+
+    <div class="feature-box">
+      <div class="feature-title-free">Free Access</div>
+      <div class="feature-title-main">OBX Vector Pro<sup>™</sup></div>
+      <ul class="feature-list">
+        <li>
+          <span class="feat-icon">🌟</span>
+          <div class="feat-label"><strong>Precise Entry Signals</strong>For XAUUSD</div>
+        </li>
+        <li>
+          <span class="feat-icon">💎</span>
+          <div class="feat-label"><strong>Powerful Algorithm</strong>High Win Rate</div>
+        </li>
+        <li>
+          <span class="feat-icon">🌷</span>
+          <div class="feat-label"><strong>Beginner Friendly</strong>Easy To Follow</div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Trust bar with SVG icons -->
+    <div class="trust-bar">
+      <div class="trust-item">
+        <!-- Heart SVG -->
+        <svg class="trust-svg" viewBox="0 0 24 24" fill="none">
+          <path d="M12 21C12 21 3 14.5 3 8.5C3 5.42 5.42 3 8.5 3C10.24 3 11.91 3.81 13 5.08C14.09 3.81 15.76 3 17.5 3C20.58 3 23 5.42 23 8.5C23 14.5 12 21 12 21Z" fill="rgba(255,111,168,0.7)" stroke="rgba(255,45,120,0.5)" stroke-width="1"/>
+        </svg>
+        Trusted by 1000+ Traders
+      </div>
+      <div class="trust-divider"></div>
+      <div class="trust-item">
+        <!-- Star SVG -->
+        <svg class="trust-svg" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="rgba(240,201,106,0.7)" stroke="rgba(212,168,67,0.5)" stroke-width="1"/>
+        </svg>
+        Trading Gold, Changing Lives
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
